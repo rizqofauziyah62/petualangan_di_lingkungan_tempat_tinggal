@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Penjaga Kampung: Bersatu Kita Teguh!</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: radial-gradient(circle, #f0fdf4 0%, #dcfce7 100%);
+        }
+        .font-kids {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .pop-card {
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s;
+        }
+        .pop-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .pulse-soft {
+            animation: softPulse 2s infinite ease-in-out;
+        }
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden text-slate-800">
+
+    <!-- HEADER & LOGO BAR -->
+    <header class="bg-gradient-to-r from-emerald-600 to-teal-500 text-white shadow-xl rounded-b-3xl px-6 py-4 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="goHome()">
+                <!-- Cute Kampung Mascot SVG -->
+                <div class="bg-white p-2 rounded-full border-2 border-emerald-300 shadow-md">
+                    <svg class="w-10 h-10" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Roof / Rumah -->
+                        <path d="M50 15L15 45H85L50 15Z" fill="#EF4444" stroke="#B91C1C" stroke-width="3"/>
+                        <!-- House Body -->
+                        <rect x="25" y="45" width="50" height="40" fill="#FBBF24" stroke="#D97706" stroke-width="3"/>
+                        <!-- Door -->
+                        <rect x="42" y="58" width="16" height="27" fill="#92400E"/>
+                        <!-- Windows -->
+                        <rect x="30" y="52" width="10" height="10" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.5"/>
+                        <rect x="60" y="52" width="10" height="10" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.5"/>
+                        <!-- Little Heart on Roof -->
+                        <path d="M50 30C48 27 44 27 42 29C40 31 40 35 44 38L50 43L56 38C60 35 60 31 58 29C56 27 52 27 50 30Z" fill="#EF4444"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-kids text-lg md:text-2xl tracking-wide font-black">PENJAGA KAMPUNG</h1>
+                    <p class="text-xs text-emerald-100 font-semibold">Toleransi, Gotong Royong & Struktur NKRI</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-3">
+                <span id="headerName" class="hidden md:inline bg-emerald-700/40 px-3 py-1.5 rounded-full text-sm font-bold border border-emerald-400">Halo, Sobat Hebat!</span>
+                <button id="btnSound" onclick="toggleMute()" class="p-2 bg-white/20 hover:bg-white/30 rounded-full transition" title="Suara">
+                    <svg id="soundIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-6xl mx-auto px-4 py-8 flex-grow w-full">
+
+        <!-- ================= 1. LANDING SCREEN ================= -->
+        <section id="screenLanding" class="space-y-8 animate-fade-in">
+            <div class="text-center max-w-2xl mx-auto space-y-4">
+                <span class="bg-emerald-100 text-emerald-700 px-4 py-1.5 rounded-full font-bold text-sm tracking-wide uppercase shadow-sm border border-emerald-200">Kelas 4 SD: Pendidikan Pancasila & IPS</span>
+                <h2 class="text-3xl md:text-5xl font-kids font-black text-emerald-600 leading-tight">Mengenal Wilayah Kita & Indahnya Kebersamaan!</h2>
+                <p class="text-slate-600 text-sm md:text-base">Halo Anak Indonesia yang hebat! Mari bersama-sama berpetualang memahami lingkungan tempat tinggal kita (RT, RW, Desa/Kelurahan, hingga Kecamatan) serta belajar bekerja sama dalam indahnya keberagaman budaya Nusantara! 🇮🇩</p>
+            </div>
+
+            <!-- NAME INPUT -->
+            <div class="max-w-md mx-auto bg-white p-6 rounded-3xl shadow-xl border-4 border-emerald-300 space-y-4 text-center">
+                <label for="studentName" class="font-kids font-bold text-xl text-emerald-700 block">Ketik Namamu Sebelum Memulai:</label>
+                <input type="text" id="studentName" placeholder="Contoh: Rian Pratama" class="w-full text-center py-3 px-4 border-2 border-slate-300 rounded-2xl focus:border-emerald-500 focus:outline-none text-lg font-bold shadow-inner">
+                <p id="nameAlert" class="text-red-500 font-semibold text-sm hidden">Eits, tolong isi namamu dahulu ya!</p>
+            </div>
+
+            <!-- MODE PILIHAN -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto pt-4">
+                <!-- Card Belajar -->
+                <div onclick="startLearning()" class="pop-card bg-gradient-to-br from-amber-400 to-orange-500 text-white rounded-3xl p-6 cursor-pointer border-b-8 border-orange-700 shadow-lg flex flex-col justify-between min-h-[200px]">
+                    <div class="flex justify-between items-start">
+                        <div class="space-y-2">
+                            <span class="bg-white/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Modul 1</span>
+                            <h3 class="text-2xl font-kids font-black">1. Peta Wilayah & Budaya</h3>
+                            <p class="text-orange-50 text-sm">Pelajari struktur pemerintahan terkecil tempat tinggal kita serta simulasi perilaku toleransi dalam keberagaman budaya.</p>
+                        </div>
+                        <div class="bg-white/20 p-3 rounded-2xl">
+                            <!-- Map Icon -->
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path></svg>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center text-sm font-bold bg-white/20 py-2 px-4 rounded-xl w-fit">
+                        Mulai Belajar
+                        <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </div>
+                </div>
+
+                <!-- Card Kuis -->
+                <div onclick="startQuizInit()" class="pop-card bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-3xl p-6 cursor-pointer border-b-8 border-teal-800 shadow-lg flex flex-col justify-between min-h-[200px]">
+                    <div class="flex justify-between items-start">
+                        <div class="space-y-2">
+                            <span class="bg-white/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Modul 2</span>
+                            <h3 class="text-2xl font-kids font-black">2. Game Evaluasi (20 Soal)</h3>
+                            <p class="text-emerald-50 text-sm">Mainkan kuis seru untuk menguji pengetahuanmu! Pertahankan nyawamu dan cetak sertifikat kelulusan.</p>
+                        </div>
+                        <div class="bg-white/20 p-3 rounded-2xl">
+                            <!-- Game controller -->
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 5v2m0 4v2m0 4v2M4 9a1 1 0 011-1h14a1 1 0 011 1v8a1 1 0 01-1 1H5a1 1 0 01-1-1V9z"></path></svg>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center text-sm font-bold bg-white/20 py-2 px-4 rounded-xl w-fit">
+                        Main Game Evaluasi
+                        <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= 2. LEARNING SCREEN ================= -->
+        <section id="screenLearning" class="hidden space-y-6">
+            <!-- Navigation & Tabs -->
+            <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 bg-white p-4 rounded-2xl shadow-md border-2 border-slate-100">
+                <button onclick="goHome()" class="flex items-center space-x-2 text-slate-600 hover:text-emerald-500 font-bold transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    <span>Kembali ke Menu Utama</span>
+                </button>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="switchLearnTab(1)" id="btnTab1" class="learn-tab px-4 py-2 rounded-xl text-sm font-bold bg-emerald-500 text-white shadow">Struktur Administrasi RT-Kecamatan</button>
+                    <button onclick="switchLearnTab(2)" id="btnTab2" class="learn-tab px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Indahnya Kerja Sama Keberagaman</button>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div id="learnContent" class="bg-white p-6 md:p-8 rounded-3xl shadow-xl border-4 border-emerald-200 min-h-[400px]">
+                
+                <!-- TAB 1: STRUKTUR WILAYAH RT-KECAMATAN -->
+                <div id="tabContent1" class="space-y-6 animate-fade-in">
+                    <div class="text-center md:text-left space-y-2">
+                        <h3 class="text-2xl md:text-3xl font-kids font-black text-emerald-600">Mengenal Tingkatan Wilayah Kita</h3>
+                        <p class="text-slate-500 text-sm">Rumah kita berada di sebuah wilayah administrasi yang bertingkat-tingkat dari yang terkecil sampai tingkat Kecamatan bagian dari NKRI!</p>
+                    </div>
+
+                    <!-- Interactive Piramida/Hierarki Wilayah -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-4">
+                        <!-- Hierarki (Left Side) -->
+                        <div class="lg:col-span-5 space-y-3">
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Klik Setiap Wilayah di Bawah ini:</p>
+                            
+                            <div onclick="selectWilayah(1)" id="wilayahBtn1" class="wilayah-btn cursor-pointer p-4 bg-emerald-50 border-2 border-emerald-500 rounded-2xl flex items-center justify-between transition hover:scale-[1.02]">
+                                <div class="flex items-center space-x-3">
+                                    <span class="w-8 h-8 rounded-full bg-emerald-500 text-white font-bold font-kids flex items-center justify-center">1</span>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800">RT (Rukun Tetangga)</h4>
+                                        <p class="text-xs text-slate-500">Lingkup terkecil dalam masyarakat</p>
+                                    </div>
+                                </div>
+                                <span class="text-lg">🏡</span>
+                            </div>
+
+                            <div onclick="selectWilayah(2)" id="wilayahBtn2" class="wilayah-btn cursor-pointer p-4 bg-white border-2 border-slate-100 rounded-2xl flex items-center justify-between transition hover:scale-[1.02]">
+                                <div class="flex items-center space-x-3">
+                                    <span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 font-bold font-kids flex items-center justify-center">2</span>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800">RW (Rukun Warga)</h4>
+                                        <p class="text-xs text-slate-500">Gabungan dari beberapa RT</p>
+                                    </div>
+                                </div>
+                                <span class="text-lg">🏘️</span>
+                            </div>
+
+                            <div onclick="selectWilayah(3)" id="wilayahBtn3" class="wilayah-btn cursor-pointer p-4 bg-white border-2 border-slate-100 rounded-2xl flex items-center justify-between transition hover:scale-[1.02]">
+                                <div class="flex items-center space-x-3">
+                                    <span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 font-bold font-kids flex items-center justify-center">3</span>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800">Desa atau Kelurahan</h4>
+                                        <p class="text-xs text-slate-500">Gabungan RW & dipimpin Kepala Desa/Lurah</p>
+                                    </div>
+                                </div>
+                                <span class="text-lg">🏢</span>
+                            </div>
+
+                            <div onclick="selectWilayah(4)" id="wilayahBtn4" class="wilayah-btn cursor-pointer p-4 bg-white border-2 border-slate-100 rounded-2xl flex items-center justify-between transition hover:scale-[1.02]">
+                                <div class="flex items-center space-x-3">
+                                    <span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 font-bold font-kids flex items-center justify-center">4</span>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800">Kecamatan</h4>
+                                        <p class="text-xs text-slate-500">Gabungan desa/kelurahan & dipimpin Camat</p>
+                                    </div>
+                                </div>
+                                <span class="text-lg">🏛️</span>
+                            </div>
+                        </div>
+
+                        <!-- Info Display (Right Side) -->
+                        <div class="lg:col-span-7 bg-gradient-to-br from-emerald-50 to-teal-50 p-6 rounded-3xl border-2 border-emerald-200 space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <span id="wilayahEmoji" class="text-4xl">🏡</span>
+                                <h3 id="wilayahTitle" class="font-kids text-2xl font-black text-emerald-800">Sila 1: Rukun Tetangga (RT)</h3>
+                            </div>
+                            <hr class="border-emerald-200">
+                            
+                            <div class="space-y-3 text-slate-700">
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-500 uppercase">Siapa Pemimpinnya?</h4>
+                                    <p id="wilayahLeader" class="text-base font-bold text-slate-800">Dipilih secara langsung oleh warga (Ketua RT).</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-500 uppercase">Fungsi & Peranan Utama:</h4>
+                                    <p id="wilayahDesc" class="text-sm leading-relaxed">RT dibentuk untuk memberikan pelayanan administrasi kependudukan paling dasar (misal surat pengantar KTP/KK), memelihara kerukunan antar-tetangga, dan mengoordinasikan kegiatan warga setempat.</p>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-emerald-100 space-y-1">
+                                    <h4 class="font-bold text-xs text-emerald-700 uppercase">Contoh Nyata di Sekitar Kita:</h4>
+                                    <p id="wilayahExample" class="text-sm italic text-slate-600">Kerja bakti membersihkan selokan RT setiap hari Minggu pagi, ronda malam menjaga keamanan, dan pembagian iuran warga secara gotong royong.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: INDAHNYA KERJA SAMA KEBERAGAMAN -->
+                <div id="tabContent2" class="space-y-6 hidden animate-fade-in">
+                    <div class="text-center md:text-left space-y-2">
+                        <h3 class="text-2xl md:text-3xl font-kids font-black text-emerald-600">Sikap Bekerja Sama dalam Keberagaman</h3>
+                        <p class="text-slate-500 text-sm">Indonesia kaya akan suku, budaya, dan sosial. Melalui kerja sama, perbedaan itu akan menjadi indah karena terikat oleh semangat persatuan dan kesatuan!</p>
+                    </div>
+
+                    <!-- Interactive Case Scenarios -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+                        <!-- Scenario 1 -->
+                        <div class="bg-amber-50 border-2 border-amber-200 rounded-3xl p-5 flex flex-col justify-between space-y-4">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl">🤝</span>
+                                    <span class="bg-amber-100 text-amber-800 text-xs px-2.5 py-1 rounded-full font-bold">Keberagaman Suku</span>
+                                </div>
+                                <h4 class="font-kids font-bold text-lg text-slate-800">Festival Seni Kampung</h4>
+                                <p class="text-slate-600 text-xs leading-relaxed">Warga RT 02 mengadakan pentas seni. Komang (Bali) memainkan gamelan, Joko (Jawa) menari jaranan, dan Togar (Batak) menyanyi bersama. Mereka bahu-membahu menyiapkan panggung pameran kebudayaan daerah.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-amber-100">
+                                <span class="text-xs font-bold text-amber-800 block">Sikap Terpuji:</span>
+                                <span class="text-xs text-slate-600">Saling mengagumi keunikan budaya antarsuku dan berkolaborasi secara rukun.</span>
+                            </div>
+                        </div>
+
+                        <!-- Scenario 2 -->
+                        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-3xl p-5 flex flex-col justify-between space-y-4">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl">💪</span>
+                                    <span class="bg-emerald-100 text-emerald-800 text-xs px-2.5 py-1 rounded-full font-bold">Kerja Bakti Sosial</span>
+                                </div>
+                                <h4 class="font-kids font-bold text-lg text-slate-800">Membangun Jembatan Desa</h4>
+                                <p class="text-slate-600 text-xs leading-relaxed">Jembatan penghubung desa rusak. Petani, pedagang, guru, dan para pemuda desa bergotong-royong mengangkut semen dan kayu secara sukarela tanpa membedakan status pekerjaan sosial mereka.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-emerald-100">
+                                <span class="text-xs font-bold text-emerald-800 block">Sikap Terpuji:</span>
+                                <span class="text-xs text-slate-600">Rela berkorban waktu dan tenaga demi kepentingan bersama seluruh warga desa.</span>
+                            </div>
+                        </div>
+
+                        <!-- Scenario 3 -->
+                        <div class="bg-rose-50 border-2 border-rose-200 rounded-3xl p-5 flex flex-col justify-between space-y-4">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl">🕌⛪🛕</span>
+                                    <span class="bg-rose-100 text-rose-800 text-xs px-2.5 py-1 rounded-full font-bold">Keberagaman Agama</span>
+                                </div>
+                                <h4 class="font-kids font-bold text-lg text-slate-800">Menjaga Keamanan Ibadah</h4>
+                                <p class="text-slate-600 text-xs leading-relaxed">Di hari raya keagamaan, para pemuda lintas agama bergantian menjaga kelancaran lalu lintas di sekitar tempat ibadah (masjid, gereja, pura, vihara). Keharmonisan berjalan sangat indah dan damai.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-rose-100">
+                                <span class="text-xs font-bold text-rose-800 block">Sikap Terpuji:</span>
+                                <span class="text-xs text-slate-600">Menghormati keyakinan orang lain serta mengutamakan nilai toleransi beragama.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Infographic -->
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col md:flex-row items-center gap-6">
+                        <div class="w-full md:w-1/3 flex justify-center">
+                            <!-- SVG Unity Handshake -->
+                            <svg class="w-40 h-40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="50" cy="50" r="45" fill="#E0F2FE"/>
+                                <circle cx="50" cy="50" r="40" stroke="#0284C7" stroke-dasharray="4 4" stroke-width="2"/>
+                                <!-- Hands Intersecting (Simplified) -->
+                                <rect x="30" y="42" width="25" height="16" rx="4" fill="#FDBA74" stroke="#C2410C" stroke-width="2"/>
+                                <rect x="45" y="42" width="25" height="16" rx="4" fill="#FCA5A5" stroke="#B91C1C" stroke-width="2"/>
+                                <!-- Heart in Center -->
+                                <path d="M50 45C49 43 47 43 46 44C45 45 45 47 47 49L50 52L53 49C55 47 55 45 54 44C53 43 51 43 50 45Z" fill="#EF4444"/>
+                            </svg>
+                        </div>
+                        <div class="w-full md:w-2/3 space-y-3">
+                            <h4 class="font-kids text-xl font-bold text-slate-800">Kenapa Harus Bersatu?</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Semboyan bangsa kita adalah <strong>Bhinneka Tunggal Ika</strong> yang artinya "Berbeda-beda tetapi tetap satu jua". Wilayah tempat tinggal kita akan terasa damai, aman, bersih, dan nyaman apabila setiap tetangga memiliki rasa persatuan, saling membantu, tidak suka bertengkar, serta selalu menghormati perbedaan suku maupun adat istiadat warga sekitar.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ================= 3. QUIZ ENGINE SCREEN ================= -->
+        <section id="screenQuiz" class="hidden space-y-6">
+            <!-- Progress, Score, Lives Header -->
+            <div class="bg-white p-4 rounded-3xl shadow-md border-2 border-slate-100 flex flex-wrap justify-between items-center gap-4">
+                <div class="flex items-center space-x-3">
+                    <span id="quizProgress" class="font-kids font-bold text-sm md:text-lg text-slate-700 bg-slate-100 px-3 py-1.5 rounded-full">Soal 1 / 20</span>
+                    <div class="w-24 md:w-48 bg-slate-200 h-3 rounded-full overflow-hidden">
+                        <div id="quizProgressBar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 5%"></div>
+                    </div>
+                </div>
+                <!-- Lives & Score -->
+                <div class="flex items-center space-x-6">
+                    <div class="flex items-center space-x-1">
+                        <span class="text-slate-500 font-bold text-xs md:text-sm">Nyawa:</span>
+                        <div id="heartContainer" class="flex space-x-0.5 md:space-x-1 text-red-500 text-lg md:text-xl">
+                            <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+                        </div>
+                    </div>
+                    <div class="bg-emerald-100 border border-emerald-300 px-3 py-1.5 rounded-full text-emerald-800 font-bold text-xs md:text-sm">
+                        Skor: <span id="quizScoreText" class="text-sm md:text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Box -->
+            <div class="bg-white p-6 md:p-10 rounded-3xl shadow-2xl border-4 border-emerald-300 relative overflow-hidden">
+                <!-- Mascot background pointer -->
+                <div class="absolute right-4 top-4 hidden md:block opacity-25">
+                    <svg class="w-16 h-16 animate-bounce" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 15L15 45H85L50 15Z" fill="#EF4444"/>
+                        <rect x="25" y="45" width="50" height="40" fill="#FBBF24"/>
+                    </svg>
+                </div>
+
+                <div class="space-y-6 max-w-3xl">
+                    <span id="quizCategoryLabel" class="bg-emerald-100 text-emerald-800 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wide border border-emerald-200">Kategori Administrasi</span>
+                    
+                    <h3 id="quizQuestion" class="font-kids text-xl md:text-3xl font-black text-slate-800 leading-snug">Memuat pertanyaan...</h3>
+
+                    <!-- Choice Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
+                        <button onclick="checkAnswer(0)" id="choice0" class="pop-card w-full text-left p-4 md:p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-emerald-400 hover:bg-emerald-50/30 transition font-bold text-slate-700 flex items-center space-x-4">
+                            <span class="bg-slate-200 text-slate-800 w-8 h-8 rounded-full flex items-center justify-center font-kids">A</span>
+                            <span class="choice-text">Pilihan A</span>
+                        </button>
+                        <button onclick="checkAnswer(1)" id="choice1" class="pop-card w-full text-left p-4 md:p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-emerald-400 hover:bg-emerald-50/30 transition font-bold text-slate-700 flex items-center space-x-4">
+                            <span class="bg-slate-200 text-slate-800 w-8 h-8 rounded-full flex items-center justify-center font-kids">B</span>
+                            <span class="choice-text">Pilihan B</span>
+                        </button>
+                        <button onclick="checkAnswer(2)" id="choice2" class="pop-card w-full text-left p-4 md:p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-emerald-400 hover:bg-emerald-50/30 transition font-bold text-slate-700 flex items-center space-x-4">
+                            <span class="bg-slate-200 text-slate-800 w-8 h-8 rounded-full flex items-center justify-center font-kids">C</span>
+                            <span class="choice-text">Pilihan C</span>
+                        </button>
+                        <button onclick="checkAnswer(3)" id="choice3" class="pop-card w-full text-left p-4 md:p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-emerald-400 hover:bg-emerald-50/30 transition font-bold text-slate-700 flex items-center space-x-4">
+                            <span class="bg-slate-200 text-slate-800 w-8 h-8 rounded-full flex items-center justify-center font-kids">D</span>
+                            <span class="choice-text">Pilihan D</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback Overlay Modal (Correct / Incorrect) -->
+            <div id="feedbackModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-fade-in">
+                <div class="bg-white rounded-3xl p-6 md:p-8 max-w-lg w-full text-center space-y-5 border-4 shadow-2xl transition transform scale-100" id="feedbackBox">
+                    <span id="feedbackIcon" class="text-6xl block">🎉</span>
+                    <h4 id="feedbackTitle" class="font-kids text-2xl md:text-3xl font-black">Hebat, Jawabanmu Benar!</h4>
+                    <p id="feedbackText" class="text-slate-600 text-sm leading-relaxed">Penjelasan edukatif agar anak-anak semakin mengerti.</p>
+                    <button onclick="nextQuestion()" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white font-kids font-bold text-lg rounded-2xl border-b-4 border-emerald-700 shadow-md transition active:translate-y-1">
+                        Lanjut Petualangan! 🚀
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= 4. RESULT / CERTIFICATE SCREEN ================= -->
+        <section id="screenResult" class="hidden space-y-8 animate-fade-in">
+            <div class="text-center space-y-3">
+                <h2 class="text-3xl md:text-4xl font-kids font-black text-emerald-600">Luar Biasa! Kuis Selesai! 🎉</h2>
+                <p class="text-slate-500 text-base">Kamu telah sukses berpetualang menjaga kampung halamanmu.</p>
+            </div>
+
+            <!-- Rangkuman Hasil & Medal Lencana -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <!-- Rangkuman Nilai -->
+                <div class="bg-white p-6 rounded-3xl shadow-xl border-2 border-slate-100 flex flex-col justify-between space-y-4">
+                    <h3 class="font-kids text-xl font-bold text-slate-800 border-b pb-2">Rangkuman Prestasi:</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-emerald-50 p-4 rounded-2xl text-center">
+                            <span class="text-xs text-emerald-700 font-bold uppercase">Skor Akhir</span>
+                            <p id="finalScore" class="text-4xl font-kids font-black text-emerald-600">100</p>
+                        </div>
+                        <div class="bg-amber-50 p-4 rounded-2xl text-center">
+                            <span class="text-xs text-amber-700 font-bold uppercase">Skor Benar</span>
+                            <p id="finalCorrect" class="text-4xl font-kids font-black text-amber-600">20 / 20</p>
+                        </div>
+                    </div>
+                    <p id="praiseMessage" class="text-slate-600 text-sm text-center font-semibold leading-relaxed">Hebat sekali! Kamu siap menjadi Penjaga Kampung yang teladan!</p>
+                    <button onclick="restartGame()" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-kids font-bold rounded-2xl border-b-4 border-emerald-700 shadow transition active:translate-y-1">
+                        Main Lagi 🔄
+                    </button>
+                </div>
+
+                <!-- Lencana Kehormatan -->
+                <div class="bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-6 rounded-3xl shadow-xl border-b-8 border-teal-800 flex flex-col items-center justify-center space-y-4 text-center">
+                    <span class="bg-white/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Lencana Penjaga Kampung</span>
+                    <div class="w-28 h-28 bg-white rounded-full flex items-center justify-center border-4 border-emerald-300 shadow-md">
+                        <!-- Custom Medal SVG -->
+                        <svg class="w-20 h-20" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="38" fill="#FBBF24" stroke="#D97706" stroke-width="3"/>
+                            <path d="M50 20L58 38L78 40L62 52L68 72L50 60L32 72L38 52L22 40L42 38L50 20Z" fill="#FFF"/>
+                            <!-- Tiny House Center -->
+                            <path d="M50 42L43 49H57L50 42Z" fill="#D97706"/>
+                            <rect x="45" y="49" width="10" height="8" fill="#D97706"/>
+                        </svg>
+                    </div>
+                    <h4 id="badgeTitle" class="font-kids text-2xl font-black uppercase tracking-wide">PENJAGA UTAMA</h4>
+                    <p id="badgeDesc" class="text-emerald-100 text-xs leading-relaxed">Diberikan atas penguasaan penuh mengenai struktur wilayah tanah air dan sikap mulia gotong royong di lingkungan sosial.</p>
+                </div>
+            </div>
+
+            <!-- Printable Certificate -->
+            <div id="certificateContainer" class="bg-white p-6 md:p-10 rounded-3xl shadow-2xl border-8 border-double border-emerald-600 max-w-3xl mx-auto space-y-6 relative overflow-hidden bg-[radial-gradient(#f7fee7_1px,transparent_1px)] [background-size:16px_16px]">
+                <div class="absolute top-2 left-2 w-8 h-8 border-t-4 border-l-4 border-emerald-600"></div>
+                <div class="absolute top-2 right-2 w-8 h-8 border-t-4 border-r-4 border-emerald-600"></div>
+                <div class="absolute bottom-2 left-2 w-8 h-8 border-b-4 border-l-4 border-emerald-600"></div>
+                <div class="absolute bottom-2 right-2 w-8 h-8 border-b-4 border-r-4 border-emerald-600"></div>
+
+                <div class="text-center space-y-4">
+                    <span class="text-xs uppercase font-bold tracking-widest text-slate-400 block">Sertifikat Digital Penjaga Kampung</span>
+                    <h4 class="font-kids text-2xl md:text-3xl font-black text-emerald-700 tracking-wide uppercase">Penghargaan Duta Kerukunan & Lingkungan</h4>
+                    <p class="text-slate-500 text-xs md:text-sm italic">Sertifikat ini dianugerahkan kepada murid berprestasi:</p>
+                    
+                    <div class="border-b-2 border-emerald-600 inline-block px-10 py-2">
+                        <span id="certName" class="font-kids text-2xl md:text-3xl font-black text-emerald-600 block">NAMA MURID</span>
+                    </div>
+
+                    <p class="text-slate-600 text-xs md:text-sm max-w-xl mx-auto leading-relaxed font-semibold">
+                        Telah berhasil merampungkan rangkaian petualangan edukatif dan menjawab 20 soal kuis evaluasi <strong>Struktur Wilayah (RT-Kecamatan) dan Kerukunan Keberagaman NKRI</strong> dengan hasil yang sangat membanggakan. Mari pupuk rasa persatuan dan kesatuan di lingkungan rumahmu!
+                    </p>
+                </div>
+
+                <!-- Footer Certificate -->
+                <div class="flex justify-between items-end pt-6 border-t border-slate-200">
+                    <div class="text-left space-y-1">
+                        <span class="text-[10px] text-slate-400 block">Ditetapkan oleh:</span>
+                        <span class="font-kids font-bold text-sm text-slate-700">Penjaga Kampung Nusantara</span>
+                    </div>
+                    <div class="bg-emerald-100 p-2 rounded-full border border-emerald-300">
+                        <span class="text-xl">🇮🇩</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Print Action Button -->
+            <div class="text-center">
+                <button onclick="window.print()" class="px-6 py-3 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-2xl shadow-md transition inline-flex items-center space-x-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    <span>Cetak Sertifikat</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-800 text-slate-400 text-center py-6 border-t border-slate-700 mt-8">
+        <div class="max-w-6xl mx-auto px-4 space-y-1">
+            <p class="text-xs md:text-sm">Hak Cipta © 2026. Game Penjaga Kampung untuk Pendidikan Karakter Indonesia. 🇮🇩</p>
+            <p class="text-[10px] text-slate-500">Membantu murid menumbuhkan semangat Pancasila dan gotong royong dalam NKRI.</p>
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT GAME LOGIC ================= -->
+    <script>
+        let isMuted = false;
+        let audioCtx;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // Custom Sound Synthesizer Utility
+        function playSound(type) {
+            if (isMuted) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(400, now);
+                    osc.frequency.exponentialRampToValueAtTime(150, now + 0.08);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.linearRampToValueAtTime(0, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                } else if (type === 'success') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.linearRampToValueAtTime(0, now + 0.3);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                } else if (type === 'error') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(180, now);
+                    osc.frequency.linearRampToValueAtTime(90, now + 0.2);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.linearRampToValueAtTime(0, now + 0.2);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                } else if (type === 'victory') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+                    osc.frequency.setValueAtTime(1046.50, now + 0.3); // C6
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.linearRampToValueAtTime(0, now + 0.5);
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                }
+            } catch (e) {
+                console.log("AudioContext error: ", e);
+            }
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const soundIcon = document.getElementById('soundIcon');
+            if (isMuted) {
+                soundIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                `;
+            } else {
+                soundIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                `;
+                playSound('click');
+            }
+        }
+
+        // SCREENS NAVIGATION
+        function goHome() {
+            playSound('click');
+            document.getElementById('screenLanding').classList.remove('hidden');
+            document.getElementById('screenLearning').classList.add('hidden');
+            document.getElementById('screenQuiz').classList.add('hidden');
+            document.getElementById('screenResult').classList.add('hidden');
+        }
+
+        function startLearning() {
+            playSound('click');
+            const name = document.getElementById('studentName').value.trim();
+            if (!name) {
+                document.getElementById('nameAlert').classList.remove('hidden');
+                return;
+            }
+            document.getElementById('nameAlert').classList.add('hidden');
+            document.getElementById('headerName').innerText = `Halo, ${name}!`;
+            document.getElementById('certName').innerText = name.toUpperCase();
+
+            document.getElementById('screenLanding').classList.add('hidden');
+            document.getElementById('screenLearning').classList.remove('hidden');
+            switchLearnTab(1);
+        }
+
+        function switchLearnTab(tabNum) {
+            playSound('click');
+            for (let i = 1; i <= 2; i++) {
+                const btn = document.getElementById(`btnTab${i}`);
+                const content = document.getElementById(`tabContent${i}`);
+                if (i === tabNum) {
+                    btn.className = "learn-tab px-4 py-2 rounded-xl text-sm font-bold bg-emerald-500 text-white shadow";
+                    content.classList.remove('hidden');
+                } else {
+                    btn.className = "learn-tab px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200";
+                    content.classList.add('hidden');
+                }
+            }
+        }
+
+        // INTERACTIVE WILAYAH DETAILS
+        const wilayahData = {
+            1: {
+                title: "Rukun Tetangga (RT)",
+                emoji: "🏡",
+                leader: "Dipilih secara musyawarah oleh perwakilan kepala keluarga setempat (Ketua RT).",
+                desc: "RT dibentuk untuk memberikan pelayanan administrasi kemasyarakatan yang paling dekat dengan rumah kita (misalnya mengurus surat pengantar domisili). Selain itu, RT bertugas menjaga keharmonisan, gotong royong, dan memelihara kerukunan antar-tetangga yang tinggal berdekatan.",
+                example: "Menjaga keamanan ronda malam bersama, kerja bakti membersihkan saluran air depan rumah, dan menolong tetangga sebelah rumah yang sedang terkena musibah atau sakit."
+            },
+            2: {
+                title: "Rukun Warga (RW)",
+                emoji: "🏘️",
+                leader: "Dipilih dari pengurus-pengurus RT di wilayahnya (Ketua RW).",
+                desc: "RW merupakan lembaga kemasyarakatan yang menggabungkan beberapa RT di lingkungan tersebut. RW membantu desa atau kelurahan dalam mengoordinasikan program pembangunan, mengawasi kegiatan kemasyarakatan di tingkat lingkungan yang lebih luas, dan menyelesaikan masalah yang tidak bisa diselesaikan di tingkat RT.",
+                example: "Mengadakan perlombaan HUT Kemerdekaan RI tingkat RW, mengoordinasi bantuan bencana sosial, dan menjaga persatuan antar RT agar tidak terjadi salah paham."
+            },
+            3: {
+                title: "Desa atau Kelurahan",
+                emoji: "🏢",
+                leader: "Desa dipimpin Kepala Desa (dipilih langsung oleh warga desa). Kelurahan dipimpin Lurah (Pegawai Negeri Sipil yang ditunjuk Bupati/Walikota).",
+                desc: "Desa merupakan kesatuan wilayah hukum yang memiliki batas wilayah berwenang untuk mengatur rumah tangganya sendiri berdasarkan hak asal usul lokal. Sedangkan Kelurahan adalah wilayah kerja lurah sebagai perangkat daerah kabupaten/kota. Kelurahan biasanya berada di wilayah perkotaan yang padat penduduk.",
+                example: "Mengurus surat administrasi kependudukan resmi di Balai Desa atau Kantor Kelurahan, melestarikan balai kesenian tradisional desa, dan menyalurkan bantuan sosial resmi dari pemerintah pusat."
+            },
+            4: {
+                title: "Kecamatan",
+                emoji: "🏛️",
+                leader: "Dipimpin oleh Camat yang merupakan pegawai negeri sipil dan bertanggung jawab langsung kepada Bupati atau Walikota.",
+                desc: "Kecamatan adalah wilayah pembagian administratif di Indonesia di bawah kabupaten atau kota yang terdiri atas beberapa desa dan/atau kelurahan. Kecamatan bertugas melakukan pembinaan jalannya roda pemerintahan tingkat desa/kelurahan serta menyediakan koordinasi pelayanan publik skala menengah seperti pembuatan KTP Elektronik.",
+                example: "Mengikuti musyawarah perencanaan pembangunan (Musrenbang) tingkat kecamatan, membuat dokumen penting di kantor kecamatan, dan menyelenggarakan festival kebudayaan terpadu."
+            }
+        };
+
+        function selectWilayah(num) {
+            playSound('click');
+            const data = wilayahData[num];
+            
+            // Highlight Button
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.getElementById(`wilayahBtn${i}`);
+                const numSpan = btn.querySelector('span:first-child');
+                if (i === num) {
+                    btn.className = "wilayah-btn cursor-pointer p-4 bg-emerald-50 border-2 border-emerald-500 rounded-2xl flex items-center justify-between transition hover:scale-[1.02]";
+                    numSpan.className = "w-8 h-8 rounded-full bg-emerald-500 text-white font-bold font-kids flex items-center justify-center";
+                } else {
+                    btn.className = "wilayah-btn cursor-pointer p-4 bg-white border-2 border-slate-100 rounded-2xl flex items-center justify-between transition hover:scale-[1.02]";
+                    numSpan.className = "w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 font-bold font-kids flex items-center justify-center";
+                }
+            }
+
+            // Update content
+            document.getElementById('wilayahEmoji').innerText = data.emoji;
+            document.getElementById('wilayahTitle').innerText = data.title;
+            document.getElementById('wilayahLeader').innerText = data.leader;
+            document.getElementById('wilayahDesc').innerText = data.desc;
+            document.getElementById('wilayahExample').innerText = data.example;
+        }
+
+
+        // ================= 20 SOAL EVALUASI =================
+        const questions = [
+            // Bab 1: Struktur Administrasi Wilayah RT-Kecamatan (10 Soal)
+            {
+                category: "Struktur Wilayah",
+                question: "Lembaga kemasyarakatan terkecil yang bertugas menjaga kerukunan antar-tetangga di sekitar rumah kita adalah...",
+                choices: [
+                    "Kecamatan",
+                    "Rukun Tetangga (RT)",
+                    "Kelurahan",
+                    "Kabupaten"
+                ],
+                answer: 1,
+                funFact: "Tepat sekali! RT adalah unit administrasi terkecil yang dibentuk khusus untuk mempermudah kerukunan antartetangga terdekat."
+            },
+            {
+                category: "Struktur Wilayah",
+                question: "Rukun Warga (RW) merupakan tingkatan administrasi wilayah yang dibentuk dari gabungan beberapa...",
+                choices: [
+                    "Kecamatan",
+                    "Kabupaten",
+                    "Rukun Tetangga (RT)",
+                    "Provinsi"
+                ],
+                answer: 2,
+                funFact: "Hebat! Beberapa RT yang letaknya saling berdekatan digabung menjadi satu wilayah Rukun Warga (RW)."
+            },
+            {
+                category: "Struktur Wilayah",
+                question: "Siapakah yang memimpin sebuah wilayah pemerintahan Desa?",
+                choices: [
+                    "Lurah",
+                    "Camat",
+                    "Kepala Desa",
+                    "Ketua RW"
+                ],
+                answer: 2,
+                funFact: "Betul! Desa dipimpin oleh seorang Kepala Desa yang dipilih secara demokratis langsung oleh warga desa tersebut."
+            },
+            {
+                category: "Struktur Wilayah",
+                question: "Apa perbedaan utama antara jabatan Kepala Desa dengan seorang Lurah?",
+                choices: [
+                    "Kepala Desa adalah PNS sedangkan Lurah dipilih langsung oleh warga",
+                    "Lurah adalah PNS sedangkan Kepala Desa dipilih langsung oleh warga desa",
+                    "Kepala Desa memimpin wilayah perkotaan, Lurah memimpin wilayah pedesaan",
+                    "Lurah tidak digaji oleh pemerintah sedangkan Kepala Desa digaji tetap"
+                ],
+                answer: 1,
+                funFact: "Bagus! Lurah ditunjuk oleh Bupati/Walikota dari PNS, sementara Kepala Desa dipilih langsung oleh masyarakat desa melalui Pilkades."
+            },
+            {
+                category: "Struktur Wilayah",
+                question: "Tingkat wilayah yang membawahi beberapa Desa atau Kelurahan adalah...",
+                choices: [
+                    "Kecamatan",
+                    "Rukun Tetangga (RT)",
+                    "Rukun Warga (RW)",
+                    "Dusun"
+                ],
+                answer: 0,
+                funFact: "Hebat! Gabungan dari beberapa desa dan kelurahan akan membentuk suatu wilayah administrasi Kecamatan."
+            },
+            {
+                category: "Struktur Wilayah",
+                question: "Siapakah kepala wilayah pemerintahan yang memimpin sebuah Kecamatan?",
+                choices: [
+                    "Gubernur",
+                    "Lurah",
+                    "Bupati",
+                    "Camat"
+                ],
+                answer: 3,
+                funFact: "Tepat! Camat adalah pemimpin wilayah Kecamatan yang diangkat oleh Bupati atau Walikota."
+            },
+            {
+                category: "Struktur Wilayah",
+                question: "Berikut ini yang merupakan tugas dari pengurus RT adalah...",
+                choices: [
+                    "Membuat undang-undang negara baru",
+                    "Membantu pelayanan administrasi kependudukan warga sekitar",
+                    "Memungut pajak warga secara sewenang-wenang",
+                    "Menangkap penjahat kelas kakap di luar negeri"
+                ],
+                answer: 1,
+                funFact: "Benar! Tugas utama RT adalah membantu mengurus administrasi dasar warga serta memelihara kedamaian lingkungan."
+            },
+            {
+                category: "Struktur Wilayah",
+                question: "Seluruh tingkatan wilayah mulai dari RT, RW, Desa/Kelurahan, hingga Kecamatan merupakan bagian dari wilayah...",
+                choices: [
+                    "Negara Kesatuan Republik Indonesia (NKRI)",
+                    "Perserikatan Bangsa-Bangsa (PBB)",
+                    "Negara Bagian Terpisah",
+                    "Wilayah Bebas Internasional"
+                ],
+                answer: 0,
+                funFact: "Luar biasa! Semua tingkatan tersebut adalah satu kesatuan utuh dari wilayah kedaulatan NKRI yang tercinta!"
+            },
+            {
+                category: "Struktur Wilayah",
+                question: "Di kota-kota besar yang padat penduduknya, wilayah setingkat desa biasanya diganti dengan nama...",
+                choices: [
+                    "Kecamatan Besar",
+                    "Kelurahan",
+                    "Kabupaten Kota",
+                    "Keresidenan"
+                ],
+                answer: 1,
+                funFact: "Tepat! Wilayah perkotaan umumnya berbentuk Kelurahan karena dipimpin oleh aparat sipil negara ditunjuk pemerintah."
+            },
+            {
+                category: "Struktur Wilayah",
+                question: "Penyusunan anggaran pembangunan fasilitas umum tingkat desa dibahas bersama warga dalam pertemuan yang disebut...",
+                choices: [
+                    "Sidang Paripurna DPR RI",
+                    "Musyawarah Perencanaan Pembangunan (Musrenbang) Desa",
+                    "Rapat Komite ASEAN",
+                    "Konferensi Tingkat Tinggi"
+                ],
+                answer: 1,
+                funFact: "Hebat! Musrenbangdes adalah cara demokratis untuk menampung ide pembangunan dari bawah sesuai kebutuhan warga."
+            },
+            // Bab 2: Sikap Kerja Sama Keberagaman (10 Soal)
+            {
+                category: "Keberagaman & Persatuan",
+                question: "Semboyan bangsa Indonesia yang mengajarkan kita untuk tetap bersatu meskipun memiliki banyak perbedaan suku dan budaya adalah...",
+                choices: [
+                    "Tut Wuri Handayani",
+                    "Bhinneka Tunggal Ika",
+                    "Ing Ngarso Sung Tulodo",
+                    "Jalesveva Jayamahe"
+                ],
+                answer: 1,
+                funFact: "Luar biasa! Bhinneka Tunggal Ika bermakna berbeda-beda tetapi tetap satu jua, pemersatu bangsa kita."
+            },
+            {
+                category: "Keberagaman & Persatuan",
+                question: "Salah satu contoh perilaku gotong royong yang dapat kamu lakukan bersama tetangga di sekitar tempat tinggalmu adalah...",
+                choices: [
+                    "Ikut kerja bakti membersihkan selokan lingkungan",
+                    "Membiarkan sampah menumpuk di depan halaman rumah tetangga",
+                    "Tidur seharian ketika warga sedang bergotong royong",
+                    "Bermain game sendiri tanpa peduli ajakan kerja bakti"
+                ],
+                answer: 0,
+                funFact: "Sempurna! Kerja bakti membersihkan lingkungan mempererat persaudaraan dan menciptakan lingkungan sehat."
+            },
+            {
+                category: "Keberagaman & Persatuan",
+                question: "Ketika tetangga yang berbeda suku mengadakan acara adat perkawinan, sikap yang mencerminkan rasa persatuan adalah...",
+                choices: [
+                    "Mengejek pakaian adat dan tata cara upacaranya",
+                    "Melarang mereka mengadakan acara adat tersebut",
+                    "Menghormati acara adat tersebut dan bersikap ramah membantu jika dibutuhkan",
+                    "Meminta warga lain untuk tidak datang menghadiri"
+                ],
+                answer: 2,
+                funFact: "Betul! Menghormati adat istiadat teman atau tetangga yang berbeda suku merupakan cerminan anak yang toleran."
+            },
+            {
+                category: "Keberagaman & Persatuan",
+                question: "Apa dampak baik yang kita rasakan jika semua warga di tingkat RT hidup rukun dan saling bekerja sama?",
+                choices: [
+                    "Lingkungan menjadi kotor dan berantakan",
+                    "Hubungan antar-tetangga menjadi sering bertengkar",
+                    "Tercipta suasana aman, damai, rukun, dan menyenangkan",
+                    "Orang luar takut untuk berkunjung ke kampung kita"
+                ],
+                answer: 2,
+                funFact: "Bagus! Persatuan melahirkan kedamaian, kerukunan, keamanan, dan kebahagiaan bagi seluruh warga."
+            },
+            {
+                category: "Keberagaman & Persatuan",
+                question: "Sikap mementingkan suku sendiri secara berlebihan dan meremehkan suku bangsa lain di lingkungan masyarakat dinamakan...",
+                choices: [
+                    "Etnosentrisme",
+                    "Toleransi",
+                    "Nasionalisme",
+                    "Patriotisme"
+                ],
+                answer: 0,
+                funFact: "Benar! Sikap meremehkan suku lain harus dihindari karena bertentangan dengan semangat persatuan NKRI."
+            },
+            {
+                category: "Keberagaman & Persatuan",
+                question: "Saat kerja bakti desa sedang berjalan, Lani melihat Beni kehausan membawa bambu berat. Apa yang sebaiknya Lani lakukan?",
+                choices: [
+                    "Mengejek Beni yang kelihatan lelah",
+                    "Membantu membawakan air minum atau ikut memegangi bambu bersamanya",
+                    "Pura-pura tidak melihat dan terus bermain",
+                    "Menyuruh Beni pulang saja agar tidak merepotkan"
+                ],
+                answer: 1,
+                funFact: "Tepat sekali! Saling menolong meringankan beban orang lain saat bekerja bakti mempercepat selesainya pekerjaan."
+            },
+            {
+                category: "Keberagaman & Persatuan",
+                question: "Bagaimanakah sikap toleransi beragama yang tepat ketika tetanggamu sedang menjalankan ibadah hari rayanya?",
+                choices: [
+                    "Membuat suara bising dengan sengaja di depan tempat ibadah mereka",
+                    "Menjaga ketenangan dan tidak mengganggu jalannya ibadah mereka",
+                    "Memaksa mereka mengikuti tata cara ibadah agama kita",
+                    "Melaporkan kegiatan mereka agar dihentikan segera"
+                ],
+                answer: 1,
+                funFact: "Luar biasa! Menjaga ketenangan saat tetangga beribadah adalah wujud kerukunan umat beragama di Indonesia."
+            },
+            {
+                category: "Keberagaman & Persatuan",
+                question: "Manakah dari kegiatan berikut yang membutuhkan kerja sama warga satu RW secara teratur untuk menjaga keamanan kampung?",
+                choices: [
+                    "Kegiatan arisan bulanan khusus ibu-ibu",
+                    "Menonton konser musik besar bersama",
+                    "Kegiatan Pos Ronda malam bersama secara terjadwal",
+                    "Pergi bertamasya bersama keluarga masing-masing"
+                ],
+                answer: 2,
+                funFact: "Betul! Ronda malam secara bergiliran menjaga keamanan lingkungan dari potensi tindak kejahatan."
+            },
+            {
+                category: "Keberagaman & Persatuan",
+                question: "Semangat gotong royong warga Indonesia didasari oleh prinsip kebersamaan yang berbunyi...",
+                choices: [
+                    "Berat sama dipikul, ringan sama dijinjing",
+                    "Ada uang ada barang",
+                    "Maju tak gentar membela yang bayar",
+                    "Sendiri-sendiri saja asal aman"
+                ],
+                answer: 0,
+                funFact: "Sempurna! Peribahasa tersebut bermakna suka duka, berat ringannya suatu tugas dijalani bersama-sama."
+            },
+            {
+                category: "Keberagaman & Persatuan",
+                question: "Mengapa kita tidak boleh membeda-bedakan tetangga berdasarkan latar belakang tingkat ekonomi sosialnya?",
+                choices: [
+                    "Karena semua manusia berkedudukan sama di hadapan Tuhan dan hukum NKRI",
+                    "Karena tetangga kaya selalu lebih berkuasa atas tetangga miskin",
+                    "Supaya kita hanya mendapatkan pujian dari bapak ketua RT",
+                    "Agar kita mendapat keuntungan materi dari tetangga kaya"
+                ],
+                answer: 0,
+                funFact: "Sempurna! Di mata hukum NKRI dan ajaran Tuhan, semua derajat manusia adalah sama dan patut dihargai secara adil."
+            }
+        ];
+
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let lives = 5;
+
+        function startQuizInit() {
+            playSound('click');
+            const name = document.getElementById('studentName').value.trim();
+            if (!name) {
+                document.getElementById('nameAlert').classList.remove('hidden');
+                return;
+            }
+            document.getElementById('nameAlert').classList.add('hidden');
+            document.getElementById('headerName').innerText = `Halo, ${name}!`;
+            document.getElementById('certName').innerText = name.toUpperCase();
+
+            // Reset States
+            currentQuestionIdx = 0;
+            score = 0;
+            lives = 5;
+            updateHearts();
+            document.getElementById('quizScoreText').innerText = score;
+
+            document.getElementById('screenLanding').classList.add('hidden');
+            document.getElementById('screenQuiz').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = questions[currentQuestionIdx];
+            
+            // Progress Bar
+            document.getElementById('quizProgress').innerText = `Soal ${currentQuestionIdx + 1} / 20`;
+            const progressPct = ((currentQuestionIdx + 1) / 20) * 100;
+            document.getElementById('quizProgressBar').style.width = `${progressPct}%`;
+            
+            // Question & Category
+            document.getElementById('quizCategoryLabel').innerText = `Kategori: ${q.category}`;
+            document.getElementById('quizQuestion').innerText = q.question;
+
+            // Choices
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`choice${i}`);
+                btn.querySelector('.choice-text').innerText = q.choices[i];
+                // Reset Button styles
+                btn.className = "pop-card w-full text-left p-4 md:p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-emerald-400 hover:bg-emerald-50/30 transition font-bold text-slate-700 flex items-center space-x-4";
+            }
+        }
+
+        function checkAnswer(selectedIdx) {
+            const q = questions[currentQuestionIdx];
+            const isCorrect = (selectedIdx === q.answer);
+
+            if (isCorrect) {
+                playSound('success');
+                score += 5; // Total 100 points
+                document.getElementById('quizScoreText').innerText = score;
+
+                const correctBtn = document.getElementById(`choice${selectedIdx}`);
+                correctBtn.className = "pop-card w-full text-left p-4 md:p-5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-800 transition font-bold flex items-center space-x-4";
+
+                showFeedback(true, q.funFact);
+            } else {
+                playSound('error');
+                lives--;
+                updateHearts();
+
+                const wrongBtn = document.getElementById(`choice${selectedIdx}`);
+                wrongBtn.className = "pop-card w-full text-left p-4 md:p-5 rounded-2xl border-2 border-red-500 bg-red-50 text-red-800 transition font-bold flex items-center space-x-4";
+
+                const rightBtn = document.getElementById(`choice${q.answer}`);
+                rightBtn.className = "pop-card w-full text-left p-4 md:p-5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-800 transition font-bold flex items-center space-x-4";
+
+                showFeedback(false, `Oops! Jawaban yang tepat adalah: "${q.choices[q.answer]}". ${q.funFact}`);
+            }
+        }
+
+        function updateHearts() {
+            const container = document.getElementById('heartContainer');
+            container.innerHTML = '';
+            for (let i = 0; i < 5; i++) {
+                const span = document.createElement('span');
+                span.innerText = i < lives ? '❤️' : '🖤';
+                container.appendChild(span);
+            }
+        }
+
+        function showFeedback(isCorrect, text) {
+            const modal = document.getElementById('feedbackModal');
+            const box = document.getElementById('feedbackBox');
+            const icon = document.getElementById('feedbackIcon');
+            const title = document.getElementById('feedbackTitle');
+            const desc = document.getElementById('feedbackText');
+
+            if (isCorrect) {
+                box.className = "bg-white rounded-3xl p-6 md:p-8 max-w-lg w-full text-center space-y-5 border-4 border-emerald-400 shadow-2xl transition transform scale-100";
+                icon.innerText = "🎉";
+                title.innerText = "Hebat, Jawabanmu Benar!";
+                title.className = "font-kids text-2xl md:text-3xl font-black text-emerald-600";
+            } else {
+                box.className = "bg-white rounded-3xl p-6 md:p-8 max-w-lg w-full text-center space-y-5 border-4 border-red-400 shadow-2xl transition transform scale-100";
+                icon.innerText = "💡";
+                title.innerText = "Ayo Pahami Lagi!";
+                title.className = "font-kids text-2xl md:text-3xl font-black text-red-600";
+            }
+
+            desc.innerText = text;
+            modal.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            document.getElementById('feedbackModal').classList.add('hidden');
+            
+            // Check Game Over
+            if (lives <= 0) {
+                endGame();
+                return;
+            }
+
+            currentQuestionIdx++;
+            if (currentQuestionIdx < 20) {
+                loadQuestion();
+            } else {
+                endGame();
+            }
+        }
+
+        function endGame() {
+            playSound('victory');
+            document.getElementById('screenQuiz').classList.add('hidden');
+            document.getElementById('screenResult').classList.remove('hidden');
+
+            // Render Hasil
+            document.getElementById('finalScore').innerText = score;
+            const correctCount = score / 5;
+            document.getElementById('finalCorrect').innerText = `${correctCount} / 20`;
+
+            const badgeTitle = document.getElementById('badgeTitle');
+            const badgeDesc = document.getElementById('badgeDesc');
+            const praiseMessage = document.getElementById('praiseMessage');
+
+            if (score >= 90) {
+                badgeTitle.innerText = "Penjaga Utama Kampung";
+                badgeDesc.innerText = "Diberikan kepada murid berprestasi luar biasa yang menguasai tata pamong wilayah dan sikap kepedulian gotong royong secara mengagumkan!";
+                praiseMessage.innerText = "Luar biasa! Kamu adalah panutan warga yang paham seluk-beluk lingkungan dan pentingnya persatuan nasional.";
+            } else if (score >= 70) {
+                badgeTitle.innerText = "Duta Damai Lingkungan";
+                badgeDesc.innerText = "Diberikan kepada murid yang tangguh dengan pemahaman kerukunan warga serta struktur pemerintahan yang sangat baik.";
+                praiseMessage.innerText = "Sangat baik! Teruskan kepedulianmu pada kebersihan lingkungan dan sikap membantu sesama tetangga.";
+            } else {
+                badgeTitle.innerText = "Kawan Rukun Kampung";
+                badgeDesc.innerText = "Diberikan kepada petualang cilik yang bersemangat mempelajari kebersamaan sosial di lingkungan rumah sekitar.";
+                praiseMessage.innerText = "Kerja bagus! Yuk kita baca-baca kembali modul pembelajaran agar kamu makin mantap menjaga kampung halaman!";
+            }
+        }
+
+        function restartGame() {
+            playSound('click');
+            document.getElementById('screenResult').classList.add('hidden');
+            document.getElementById('screenLanding').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
