@@ -1,1 +1,0 @@
-# petualangan_di_lingkungan_tempat_tinggal
